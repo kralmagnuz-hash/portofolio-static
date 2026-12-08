@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST ARCHIVE | Developer Portfolio</title>
+  <meta name="description" content="A developer's record in a forgotten world. Archive terminal containing projects, abilities, and contact information.">
+  <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+  <meta name="theme-color" content="#171715">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SPLASH / OPENING SCREEN
+       ═══════════════════════════════════════════════════════ -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-label="Opening screen">
+    <div class="splash-bg-video" aria-hidden="true">
+      <video class="splash-video" autoplay muted loop playsinline preload="auto">
+        <source src="assets/bg.mp4" type="video/mp4">
+      </video>
+      <div class="splash-video-veil"></div>
+    </div>
+
+    <div class="splash-content">
+      <div class="splash-label mono" aria-hidden="true">// ARCHIVE SYSTEM — INITIALIZED</div>
+      <h1 class="splash-title">
+        <span class="splash-title-line">THE LAST</span>
+        <span class="splash-title-line">ARCHIVE<span class="splash-dot">.</span></span>
+      </h1>
+      <p class="splash-sub mono">A developer's record in a forgotten world.</p>
+      <div class="splash-prompt mono" id="splash-prompt">
+        <span class="splash-cursor"></span>
+        PRESS ANY KEY TO ENTER
+      </div>
+    </div>
+
+    <div class="splash-corner splash-corner--tl" aria-hidden="true"></div>
+    <div class="splash-corner splash-corner--tr" aria-hidden="true"></div>
+    <div class="splash-corner splash-corner--bl" aria-hidden="true"></div>
+    <div class="splash-corner splash-corner--br" aria-hidden="true"></div>
+  </div>
+
+  <!-- Transition wipe overlay -->
+  <div id="splash-wipe" class="splash-wipe" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BOOT SEQUENCE — Terminal initialization
+       ═══════════════════════════════════════════════════════ -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-terminal">
+      <div class="boot-lines" id="boot-lines"></div>
+      <div class="boot-bar-wrap" id="boot-bar-wrap">
+        <div class="boot-bar" id="boot-bar"></div>
+      </div>
+    </div>
+    <div class="boot-skip" id="boot-skip">PRESS ANY KEY TO SKIP</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ATMOSPHERIC OVERLAYS
+       ═══════════════════════════════════════════════════════ -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN APPLICATION SHELL
+       ═══════════════════════════════════════════════════════ -->
+  <div id="app" class="app">
+
+    <!-- Atmospheric Background -->
+    <div class="atmosphere" aria-hidden="true">
+      <video class="atmosphere-video" autoplay muted loop playsinline preload="auto">
+        <source src="assets/bg.mp4" type="video/mp4">
+      </video>
+      <div class="atmosphere-gradient"></div>
+      <div class="atmosphere-fog"></div>
+      <div class="atmosphere-particles" id="particles"></div>
+    </div>
+
+    <!-- ─── Top Status Bar ─── -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <span class="topbar-label mono">ARCHIVE TERMINAL // 001</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-dot"></span>
+        <span class="topbar-label mono">SYSTEM ONLINE</span>
+        <span class="topbar-sep">│</span>
+        <span class="topbar-label mono">PERSONAL DATA FOUND</span>
+      </div>
+    </header>
+
+    <!-- ─── Archive Body: Sidebar + Panel ─── -->
+    <div class="archive-body">
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" role="complementary">
+        <div class="sidebar-brand">
+          <h1 class="brand-title">THE LAST<br>ARCHIVE<span class="brand-dot">.</span></h1>
+          <p class="brand-tagline">A developer's record in a forgotten world.</p>
+          <div class="brand-author mono">[ <span id="header-name">DEVELOPER</span> ]</div>
+        </div>
+
+        <div class="sidebar-divider" aria-hidden="true"></div>
+
+        <nav class="sidebar-nav" id="sidebar-nav" role="navigation" aria-label="Archive Sections">
+          <!-- Menu items injected by main.js -->
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound effects" type="button">
+            <svg class="sound-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path class="sound-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path class="sound-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span class="mono toggle-label">SFX</span>
+            <span class="mono toggle-state" id="toggle-state">OFF</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Content Panel -->
+      <main class="panel" id="panel" role="main">
+        <!-- System message toast -->
+        <div class="system-msg" id="system-msg" aria-hidden="true">
+          <span class="system-msg-text" id="system-msg-text"></span>
+        </div>
+
+        <!-- Section content rendered by JS -->
+        <div class="panel-scroll">
+          <div class="panel-content" id="panel-content"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ─── Bottom Status Bar ─── -->
+    <footer class="bottombar" role="contentinfo">
+      <span class="bottombar-record mono" id="bottombar-record">RECORD 001 // PROFILE</span>
+      <span class="bottombar-hint mono">DESIGNED FOR DISCOVERY — SELECT A RECORD</span>
+    </footer>
+  </div>
+
+  <!-- ═══ PRELOADED AUDIO ═══ -->
+  <audio id="sfx-nav" src="sfx/navigation.wav" preload="none"></audio>
+  <audio id="sfx-confirm" src="sfx/close-menu.mp3" preload="none"></audio>
+
+  <script src="js/main.js?v=3" defer></script>
+</body>
+</html>
